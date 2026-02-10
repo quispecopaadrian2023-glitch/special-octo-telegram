@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Britny ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family:'Georgia', serif;
+    color:white;
+    text-align:center;
+}
+
+/* Fondo galaxia */
+.galaxy{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle at 50% 50%, #1a0033, #000);
+    z-index:-2;
+}
+
+/* Estrellas */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* Texto principal */
+.message{
+    position:absolute;
+    top:20%;
+    width:100%;
+    font-size:28px;
+    text-shadow:0 0 15px pink;
+}
+
+/* PARA SIEMPRE */
+.forever{
+    position:fixed;
+    top:-100px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:60px;
+    color:gold;
+    text-shadow:0 0 20px #fff2b0,0 0 50px gold;
+    opacity:0;
+    transition:all 2s ease;
+}
+
+.show{
+    top:40%;
+    opacity:1;
+}
+
+/* Lluvia dorada */
+.gold{
+    position:absolute;
+    width:3px;
+    height:15px;
+    background:gold;
+    animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(100vh);opacity:0;}
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="galaxy"></div>
+
+<div class="message">
+Britny ❤️<br><br>
+01 • 01 — El día que te conocí 💫<br>
+04 • 01 — El día que eras mi enamorada ❤️<br>
+14 • 02 — Nuestro San Valentín eterno 💖<br><br>
+No fue casualidad… fue destino.<br>
+Mi corazón es tuyo y será tuyo...<br>
+✨ PARA SIEMPRE ✨
+</div>
+
+<div class="forever" id="foreverText">PARA SIEMPRE</div>
+
+<canvas id="canvas"></canvas>
+
+<!-- Música -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/6g43B5fum8g?autoplay=1&loop=1&playlist=6g43B5fum8g"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+/* Crear fuegos artificiales corazón */
+function createHeartFirework(x,y){
+    for(let i=0;i<100;i++){
+        let angle=Math.random()*2*Math.PI;
+        let speed=Math.random()*4;
+        particles.push({
+            x:x,
+            y:y,
+            vx:Math.cos(angle)*speed,
+            vy:Math.sin(angle)*speed,
+            life:100
+        });
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+        p.x+=p.vx;
+        p.y+=p.vy;
+        p.life--;
+        ctx.fillStyle="pink";
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.fill();
+        if(p.life<=0)particles.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* Estrellas */
+for(let i=0;i<100;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+"%";
+    document.body.appendChild(star);
+}
+
+/* Estrella fugaz */
+setInterval(()=>{
+    let star=document.createElement("div");
+    star.style.position="absolute";
+    star.style.width="3px";
+    star.style.height="3px";
+    star.style.background="white";
+    star.style.top="0px";
+    star.style.left=Math.random()*100+"%";
+    star.style.boxShadow="0 0 10px white";
+    document.body.appendChild(star);
+
+    star.animate([
+        {transform:"translate(0,0)"},
+        {transform:"translate(-300px,600px)",opacity:0}
+    ],{duration:2000});
+
+    setTimeout(()=>star.remove(),2000);
+},4000);
+
+/* Toque pantalla */
+let clicks=0;
+document.addEventListener("click",function(e){
+    createHeartFirework(e.clientX,e.clientY);
+    clicks++;
+
+    if(clicks===5){
+        document.getElementById("foreverText").classList.add("show");
+
+        /* lluvia dorada */
+        for(let i=0;i<100;i++){
+            let gold=document.createElement("div");
+            gold.className="gold";
+            gold.style.left=Math.random()*100+"%";
+            gold.style.animationDelay=Math.random()*2+"s";
+            document.body.appendChild(gold);
+        }
+    }
+});
+</script>
+
+</body>
+</html>
